@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2>Add New Product</h2>
+            <form method="POST" enctype="multipart/form-data" class="mt-4">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_name" class="form-label">Product Name</label>
+                    <input type="text" name="name" class="form-control" id="id_name" placeholder="Enter product name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="id_description" class="form-label">Description</label>
+                    <textarea name="description" class="form-control" id="id_description" rows="3" placeholder="Enter product description"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="id_price" class="form-label">Price</label>
+                    <input type="number" name="price" class="form-control" id="id_price" step="0.01" placeholder="Enter price">
+                </div>
+                <div class="mb-3">
+                    <label for="id_image" class="form-label">Product Image</label>
+                    <input type="file" name="image" class="form-control" id="id_image" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-success w-100">Add Product</button>
+                <a href="{% url 'product_list' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
